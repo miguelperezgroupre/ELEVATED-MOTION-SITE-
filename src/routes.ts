@@ -22,6 +22,7 @@ export const PAGE_ROUTES = [
   {view: 'insights', path: '/insights', label: 'Insights'},
   {view: 'about', path: '/about', label: 'About'},
   {view: 'listings', path: '/listings', label: 'Listings'},
+  {view: 'elevated-yachts', path: '/elevated-yachts', label: 'Elevated Yachts'},
   {view: 'journal', path: '/journal', label: 'Journal'},
   {view: 'terms-of-service', path: '/terms-of-service', label: 'Terms of Service'},
   {view: 'privacy-policy', path: '/privacy-policy', label: 'Privacy Policy'},
@@ -35,7 +36,7 @@ export const LEGACY_HASH = {
   buy: 'buy', sell: 'sell', relocate: 'relocate', relocation: 'relocate', invest: 'invest',
   developments: 'developments', 'pre-construction': 'developments', preconstruction: 'developments',
   'south-florida': 'south-florida', lifestyle: 'south-florida', neighborhoods: 'neighborhoods',
-  insights: 'insights', about: 'about', listings: 'listings', journal: 'journal', blog: 'journal', news: 'journal',
+  insights: 'insights', about: 'about', listings: 'listings', journal: 'journal', blog: 'journal', news: 'journal', yachts: 'elevated-yachts',
 };
 
 export function normalizePath(p) {
@@ -53,7 +54,7 @@ export function routeFromPath(p) {
   const m = path.match(/^\/journal\/([a-z0-9-]+)$/);
   if (m) return {view: 'article', slug: m[1]};
   // Friendly aliases
-  const alias = {'/neighborhood-guide': 'miami-neighborhood-guide', '/miami-neighborhoods': 'miami-neighborhood-guide', '/home-valuation': 'home-value', '/relocate': 'relocate', '/developments': 'developments', '/lifestyle': 'south-florida', '/blog': 'journal', '/news': 'journal', '/terms': 'terms-of-service', '/terms-of-use': 'terms-of-service', '/privacy': 'privacy-policy'}[path];
+  const alias = {'/neighborhood-guide': 'miami-neighborhood-guide', '/miami-neighborhoods': 'miami-neighborhood-guide', '/home-valuation': 'home-value', '/relocate': 'relocate', '/developments': 'developments', '/lifestyle': 'south-florida', '/blog': 'journal', '/news': 'journal', '/terms': 'terms-of-service', '/terms-of-use': 'terms-of-service', '/privacy': 'privacy-policy', '/yachts': 'elevated-yachts', '/yacht-charters': 'elevated-yachts'}[path];
   if (alias) return {view: alias, redirect: true};
   return {view: 'notfound'};
 }
