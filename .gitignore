@@ -16,3 +16,5 @@ secrets*.json
 service-account*.json
 dist-ssr/
 public/media/yachts/
+public/assets/miguel-perez-headshot-v1.jpg
+public/assets/miguel-perez-headshot-v2.jpg

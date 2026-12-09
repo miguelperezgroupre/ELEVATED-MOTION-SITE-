@@ -18,7 +18,7 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 relative">
             <div className="relative aspect-[3/4] w-full bg-[#1b2024] border border-[rgba(201,162,74,0.3)] overflow-hidden shadow-2xl">
-              <img loading="lazy" decoding="async" src="/assets/miguel-perez-headshot.jpg" alt="Miguel Perez - South Florida Real Estate Advisor" referrerPolicy="no-referrer" className="w-full h-full object-cover object-top" />
+              <img loading="lazy" decoding="async" src="/assets/miguel-perez-headshot-v2.jpg" alt="Miguel Perez - South Florida Real Estate Advisor" referrerPolicy="no-referrer" className="w-full h-full object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e1416]/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute inset-4 border border-[rgba(201,162,74,0.25)] pointer-events-none" />
             </div>
