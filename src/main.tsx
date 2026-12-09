@@ -7,6 +7,7 @@ import './index.css';
 import './a11y.css';
 import './journal.css';
 import './ivory.css';
+import './hero-advocate.css';
 
 // Pages are prerendered at build time (scripts/prerender.mjs). Hydrate when the HTML is there,
 // fall back to a client render in dev or on any page that wasn't prerendered.

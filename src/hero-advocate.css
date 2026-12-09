@@ -1,0 +1,94 @@
+/* Home hero "Your Advocate" card: below lg (stacked layout) keep Miguel's full headshot
+   (face + hair, with headroom) inside the sticky viewport. Scoped to this card only;
+   lg (1024px) and up are untouched. */
+@media (max-width: 1023.98px) {
+  #hero-experience .ha-layer {
+    align-items: flex-start !important;
+    padding-top: 70px;
+  }
+  #hero-experience .ha-card .ha-caption span {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 639.98px) {
+  #hero-experience .ha-card {
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+  #hero-experience .ha-card .ha-photo {
+    aspect-ratio: 1 / 1 !important;
+    width: min(100%, 30svh, 300px);
+    margin-inline: auto;
+  }
+  #hero-experience .ha-card .ha-caption {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    font-size: 10px !important;
+  }
+  #hero-experience .ha-card .ha-copy > * {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+  }
+  #hero-experience .ha-card .ha-copy > :last-child {
+    margin-bottom: 0 !important;
+  }
+  #hero-experience .ha-card .ha-copy h2 {
+    font-size: 46px !important;
+    line-height: 1.05 !important;
+  }
+  #hero-experience .ha-card .ha-copy > div:first-child > p {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+  #hero-experience .ha-card .ha-copy > p {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+  #hero-experience .ha-card .ha-copy > div:nth-child(4) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-top: 0 !important;
+    gap: 6px !important;
+  }
+  #hero-experience .ha-card .ha-copy > div:nth-child(4) > span {
+    font-size: 11px !important;
+    padding: 3px 5px !important;
+    text-align: center;
+  }
+  #hero-experience .ha-card .ha-copy > div:nth-child(5) {
+    padding-top: 2px !important;
+    gap: 6px 12px !important;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  #hero-experience .ha-card {
+    padding: 24px !important;
+    gap: 20px !important;
+  }
+  #hero-experience .ha-card .ha-photo {
+    aspect-ratio: 1 / 1 !important;
+    height: min(36svh, 380px);
+    width: auto;
+    margin-inline: auto;
+  }
+  #hero-experience .ha-card .ha-copy > * {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+  }
+  #hero-experience .ha-card .ha-copy > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+/* Short phones: shrink the whole card proportionally so the bottom (CTA/phone) is not cut. */
+@media (max-width: 639.98px) and (max-height: 760px) {
+  #hero-experience .ha-layer > .ha-card {
+    zoom: 0.84;
+  }
+}
+/* Short tablets (e.g. 768x1024): trim bottom padding so the card border stays in view. */
+@media (min-width: 640px) and (max-width: 1023.98px) and (max-height: 1100px) {
+  #hero-experience .ha-card {
+    padding-bottom: 16px !important;
+  }
+}
