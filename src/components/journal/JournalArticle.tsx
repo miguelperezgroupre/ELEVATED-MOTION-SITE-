@@ -117,7 +117,7 @@ export default function JournalArticle({slug, onOpenContact}) {
             <div className="mt-10"><Share url={url} title={a.title} /></div>
 
             <section aria-labelledby="author-h" className="mt-12 flex flex-col sm:flex-row gap-6 border-t border-b border-[rgba(244,239,226,0.12)] py-8">
-              <img src="/assets/miguel-perez-headshot.jpg" alt="Miguel Perez, REALTOR®" width={96} height={96} loading="lazy" decoding="async" className="w-24 h-24 object-cover rounded-full shrink-0" />
+              <img src="/assets/miguel-perez-headshot-v2.jpg" alt="Miguel Perez, REALTOR®" width={96} height={96} loading="lazy" decoding="async" className="w-24 h-24 object-cover object-top rounded-full shrink-0" />
               <div>
                 <h2 id="author-h" className="font-serif font-normal text-[28px] leading-tight m-0">Miguel Perez, REALTOR®</h2>
                 <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#C9A24A] mt-2 mb-3">Luxe Properties · In South Florida real estate since 2021</p>

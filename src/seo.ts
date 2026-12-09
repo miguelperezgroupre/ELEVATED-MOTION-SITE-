@@ -12,7 +12,7 @@ export const SITE_NAME = 'South Florida Elevated';
 export const DEFAULT_OG = `${SITE_URL}/assets/brand/og-image-v5-2026-10-18.png`;
 const OG_ALT = 'South Florida Elevated logo. Beyond the Address. Real Estate Services Powered by Luxe Properties.';
 const LOGO = `${SITE_URL}/apple-touch-icon.png`;
-const HEADSHOT = `${SITE_URL}/assets/miguel-perez-headshot.jpg`;
+const HEADSHOT = `${SITE_URL}/assets/miguel-perez-headshot-v2.jpg`;
 
 // Titles ~50-60 chars, descriptions ~150-160 chars, in Miguel's voice, built on the hero copy.
 export const PAGE_META = {
