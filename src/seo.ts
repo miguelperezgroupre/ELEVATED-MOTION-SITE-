@@ -6,6 +6,7 @@ import {ARTICLES, getArticle} from './journal';
 import {FAQS} from './faq';
 import {GUIDE_PUBLISHED, GUIDE_UPDATED} from './guide/sources';
 import {getGuide} from './guide/guides';
+import {YACHTS} from './yachts';
 
 export const SITE_NAME = 'South Florida Elevated';
 export const DEFAULT_OG = `${SITE_URL}/assets/brand/og-image-v5-2026-10-18.png`;
@@ -30,6 +31,7 @@ export const PAGE_META = {
   insights: {title: 'South Florida Market Insights | The Market, Decoded', description: 'The market, decoded. Data-driven analysis of the South Florida real estate market: the trends, the neighborhoods and the strategy behind every transaction.'},
   about: {title: 'About Miguel Perez, REALTOR® | Luxe Properties South Florida', description: 'Local knowledge, elevated perspective. Miguel Perez, REALTOR® with Luxe Properties since 2021, guides South Florida clients with clarity.'},
   listings: {title: 'South Florida Homes for Sale | On the Market | Miguel Perez', description: 'Active South Florida listings with Miguel Perez of Luxe Properties. Before you tour, get the flood zone, HOA and building details listings leave out.'},
+  'elevated-yachts': {title: 'Elevated Yachts | Miami Yacht Charters with Miguel Perez', description: 'Browse a Miami yacht charter fleet from 44 to 140 feet: length, guest capacity, cabins and water toys for each yacht. Book or inquire with Miguel Perez.'},
   journal: {title: 'The Journal | South Florida Real Estate Guides & Market News', description: 'Neighborhood guides, market analysis, relocation checklists and newsletters from South Florida Elevated for Miami and Fort Lauderdale buyers and sellers.'},
   'home-value': {title: "What's My Home Worth? Free Home Evaluation | Miguel Perez", description: 'Get a free, personalized home evaluation from Miguel Perez of Luxe Properties, based on local sales and your home\'s features. Fort Lauderdale to Miami.'},
   'free-home-evaluation': {title: 'Free Home Evaluation | Miguel Perez, Luxe Properties', description: 'Get a free, personalized home evaluation from Miguel Perez of Luxe Properties, informed by relevant local sales and your home\'s features.'},
@@ -162,7 +164,7 @@ export function headFor(route) {
   if (view !== 'notfound') graph.push(AGENT, PERSON);
   if (FAQS[view]) graph.push({'@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: FAQS[view].map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))});
   if (url) {
-    const pageType = view === 'about' ? 'AboutPage' : view === 'journal' || view === 'listings' || view === 'neighborhoods' || view === 'miami-neighborhood-guide' || view === 'guides' ? 'CollectionPage' : 'WebPage';
+    const pageType = view === 'about' ? 'AboutPage' : view === 'journal' || view === 'listings' || view === 'neighborhoods' || view === 'miami-neighborhood-guide' || view === 'guides' || view === 'elevated-yachts' ? 'CollectionPage' : 'WebPage';
     const page = {'@type': pageType, '@id': `${url}#webpage`, url, name: meta.title, description: meta.description, isPartOf: {'@id': `${SITE_URL}/#website`}, inLanguage: 'en-US'};
     if (view === 'home' || view === 'about') page.about = {'@id': `${SITE_URL}/#agent`};
     if (view === 'miami-neighborhood-guide') {
@@ -216,6 +218,15 @@ export function headFor(route) {
         inLanguage: 'en-US',
       };
     }));
+  }
+  if (view === 'elevated-yachts') {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#fleet`,
+      name: 'Elevated Yachts charter fleet',
+      numberOfItems: YACHTS.length,
+      itemListElement: YACHTS.map((y, i) => ({'@type': 'ListItem', position: i + 1, name: `${y.name} (${y.lengthFt} ft)`, url: `${url}#yacht-${y.slug}`, image: absUrl(y.img)})),
+    });
   }
   if (view === 'journal') {
     graph.push({

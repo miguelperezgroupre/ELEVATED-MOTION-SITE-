@@ -70,6 +70,10 @@ function Navigation({
    id: 'listings',
    label: 'Listings'
   }, {
+   id: 'elevated-yachts',
+   label: 'Yachts',
+   wide: true // desktop bar only at >=1600px (no room below that); always in the mobile menu + footer
+  }, {
    id: 'about',
    label: 'About'
   }],
@@ -115,6 +119,7 @@ function Navigation({
       children: A.map(v => {
        const f = m === v.id || (v.id === 'journal' && m === 'article');
        return n.jsx('li', {
+        className: v.wide ? 'hidden min-[1600px]:list-item' : undefined,
         children: n.jsx('a', {
          href: pathFor(v.id),
          'aria-current': f ? 'page' : undefined,

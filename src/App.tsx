@@ -17,6 +17,7 @@ import MarketIntelligence from './components/MarketIntelligence';
 import HomeValuation from './components/HomeValuation';
 import ClientStories from './components/ClientStories';
 import ContactCTA from './components/ContactCTA';
+import YachtsTeaser from './components/YachtsTeaser';
 import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
 import Modals from './components/Modals';
@@ -38,6 +39,7 @@ import ListingsView from './views/ListingsView';
 import JournalIndex from './components/journal/JournalIndex';
 import JournalArticle from './components/journal/JournalArticle';
 import LegalView from './components/views/LegalView';
+import ElevatedYachtsView from './components/views/ElevatedYachtsView';
 import {routeFromPath, pathFor, legacyHashView} from './routes';
 import {headFor, applyHead} from './seo';
 import {FAQS} from './faq';
@@ -155,6 +157,7 @@ function App({initialPath}) {
             jsx('div', {id: 'ai', children: jsx(AiSearch, {onSelectProperty: (p) => setSelectedProperty(p)})}),
             jsx('div', {id: 'collection', children: jsx(FeaturedListings, {onSelectProperty: (p) => setSelectedProperty(p), onOpenContact: () => handleOpenContact('buyer')})}),
             jsx(LifestyleCollections, {onOpenContact: () => handleOpenContact('buyer')}),
+            jsx(YachtsTeaser, {onNavigate: handleNavigate, onOpenContact: handleOpenContact}),
             jsx(SouthFloridaMap, {onOpenContact: () => handleOpenContact('relocation')}),
             jsx('div', {id: 'developments', children: jsx(NewDevelopments, {onOpenContact: () => handleOpenContact('development')})}),
             jsx('div', {id: 'about', children: jsx(AboutSection, {})}),
@@ -179,6 +182,7 @@ function App({initialPath}) {
           currentView === 'guide-fort-lauderdale' && jsx(GuideDownloadView, {guideId: 'fort-lauderdale'}),
           currentView === 'insights' && jsx(InsightsView, {onOpenContact: handleOpenContact}),
           currentView === 'listings' && jsx(ListingsView, {onSelectProperty: (p) => setSelectedProperty(p), onOpenContact: handleOpenContact}),
+          currentView === 'elevated-yachts' && jsx(ElevatedYachtsView, {onOpenContact: handleOpenContact}),
           currentView === 'about' && jsx(AboutView, {onOpenContact: handleOpenContact}),
           currentView === 'journal' && jsx(JournalIndex, {}),
           currentView === 'article' && jsx(JournalArticle, {slug: route.slug, onOpenContact: handleOpenContact}, route.slug),
