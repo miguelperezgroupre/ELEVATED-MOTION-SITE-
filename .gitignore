@@ -15,3 +15,4 @@ coverage/
 secrets*.json
 service-account*.json
 dist-ssr/
+public/media/yachts/
